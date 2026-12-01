@@ -26,4 +26,4 @@ Source: verified local build 2026-12-02 (not published).
 - Package `com.lemon.lvoverseas`, versionName 20.3.0, versionCode 20300002 (same package as stock — installing would update/replace it; no install performed)
 - Signing cert SHA-256 `d8d293fbda5557121208e05dd37e9d71f88424750d9baa9f12b9e2cf7b537533` (private keystore), ZIP OK, 28,340 entries
 - Verified 2026-12-02: result `success=true`, 10 applied / 0 failed, PATCHING/REBUILDING/SIGNING all true, base unchanged.
-- Release: local only; no GitHub push or release (user decision 2026-12-02).
+- Published 2026-12-02: https://github.com/berliandro/apk-modding/releases/tag/capcut-20.3.0-2026-12-02 (release asset digest matched local SHA-256).

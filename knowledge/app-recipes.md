@@ -143,7 +143,7 @@ Three verified builds (Photos, Maps, Gboard) remain published in one GitHub rele
 5. Build (patcher upgraded to latest stable Morphe Desktop 2.5.0, superseding 2.4.0):
    `& ./scripts/build-app.ps1 -Jar tools/morphe-desktop-2.5.0-all.jar -InputApk workspace/input/capcut-20.3.0-20300002-nodpi.apk -Bundle tools/patches-kveld9-1.34.6.mpp -Out workspace/output/capcut-20.3.0-kveld9-1.34.6.apk -ResultFile workspace/temp/capcut-patch-result.json` — `--striplibs arm64-v8a`, private keystore.
 6. Verification: result `success=true`, 10 applied / 0 failed (Block Telemetry & Trackers, Bypass Effects Region Restriction, Bypass GeoBlock Region Restriction, Bypass Signature Check, Bypass Unsafe Package Modal, Remove Watermark, Unlock Premium, Unlock Premium Templates, Unlock Ultra HD Export, VPN & Proxy Compatibility), PATCHING/REBUILDING/SIGNING all true; output package `com.lemon.lvoverseas`, version 20.3.0, versionCode 20300002; signing cert SHA-256 `d8d293fb...7533` matches the private keystore; ZIP OK (28,340 entries); base hash unchanged. Output 261,523,392 bytes, SHA-256 `39529d2e...f05a`.
-7. Release: **local build only** per user decision 2026-12-02; no GitHub push or release.
+7. Published 2026-12-02: https://github.com/berliandro/apk-modding/releases/tag/capcut-20.3.0-2026-12-02 — release asset API `digest` `sha256:39529d2e3cd89e4e71144fb2e1def3c5ade44c5202e83bb82806b99c24fbf05a` matched the local SHA-256.
 
 ## Recipe template (fill in only after a verified run)
 
