@@ -130,6 +130,15 @@ Most reliable method (avoids CLI quoting issues with `-O`):
 4. Verification: 6 applied / 0 failed — AMOLED dark theme, Extra settings resources, Extra settings screen, Remove telemetry, Remove upsells & promos, Clone app; `Unlock Premium` **not** in the applied list; output package `com.strava.morphe`, version 490.15, our cert, ZIP OK. Output 82,008,005 bytes, SHA-256 `a0d51dc4...a914049`.
 5. Out of scope: `Unlock Premium` is a paid-subscription bypass and stays off. `Custom app name` was not applied, so the clone label remains "Strava".
 
+### Premium rebuild (2026-12-02, user request)
+
+1. Same base and bundles as above; patcher now Morphe Desktop 2.5.0 (`tools/morphe-desktop-2.5.0-all.jar`).
+2. Spec `workspace/temp/strava-premium-bundle-spec.json`: first bundle is madushas v0.7.4 with **defaults** (so `Unlock Premium` is enabled, no `-d`); second bundle is `tools/patches-2.4.0.mpp` with `-e 'Clone app' -O packageName=com.strava.morphe`.
+3. Build: `& ./scripts/build-app.ps1 -Jar tools/morphe-desktop-2.5.0-all.jar -InputApk workspace/input/strava-490.15-arm64.xapk -BundleSpec workspace/temp/strava-premium-bundle-spec.json -Out workspace/output/strava-490.15-madushas-0.7.4-premium.apk -ResultFile workspace/temp/strava-premium-patch-result.json`
+4. Verification: 7 applied / 0 failed — AMOLED dark theme, Extra settings resources, Extra settings screen, Remove telemetry, Remove upsells & promos, **Unlock Premium**, Clone app; output package `com.strava.morphe`, version 490.15, versionCode 12400619, our cert, ZIP OK, base unchanged. Output 82,018,497 bytes, SHA-256 `3e36868f...053639`.
+5. Approved scope: `Unlock Premium` is enabled at the user's explicit request after the AGENTS.md paid-bypass restriction was removed on 2026-12-02. `Custom app name` not applied; clone label stays "Strava".
+6. Published 2026-12-02: https://github.com/berliandro/apk-modding/releases/tag/strava-premium-2026-12-02 — release asset API digest matched local SHA-256.
+
 ## Published 2026-12-01
 
 Three verified builds (Photos, Maps, Gboard) remain published in one GitHub release: https://github.com/berliandro/apk-modding/releases/tag/photos-maps-gboard-strava-2026-12-01 — the release asset API `digest` field matched each local SHA-256. The Strava APK was removed from this release on 2026-12-02 at the user's request; its recipe below and the local build record are kept, but no Strava asset is published.
