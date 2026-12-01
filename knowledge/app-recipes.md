@@ -84,6 +84,7 @@ Most reliable method (avoids CLI quoting issues with `-O`):
 5. Build: `powershell -File scripts/build-app.ps1 -Bundle tools/piko-noreels-3.11.1.mpp -InputApk workspace/input/instagram-452.1.0.53.64-arm64.xapk -Out workspace/output/instagram-452.1.0.53.64-piko-noreels.apk -ResultFile workspace/temp/instagram-patch-result.json`
 6. Verification: result `success=true`, 65 applied / 0 failed, `Customize navigation bar` applied, all steps true; output package `com.instagram.android`, version 452.1.0.53.64, versionCode 2147483647, cert matches private keystore, ZIP OK. Output SHA-256 `6ca1607e…5ecad4`.
 7. Published 2026-11-28: https://github.com/berliandro/apk-modding/releases/tag/instagram-noreels-2026-11-28 (release asset digest matched local SHA-256).
+8. Side-by-side rebuild 2026-12-01: enabled Piko `Clone` with `packageName=com.instagram.android.piko`, `appName=Piko Instagram`, using the same custom bundle. 66 applied / 0 failed; output package `com.instagram.android.piko`, 161,964,827 bytes, SHA-256 `d32907a5…2b8c01a`; installs alongside the original with no uninstall/update. Published: https://github.com/berliandro/apk-modding/releases/tag/instagram-noreels-clone-2026-12-01
 
 ## Recipe template (fill in only after a verified run)
 

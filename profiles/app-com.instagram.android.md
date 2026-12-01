@@ -9,3 +9,11 @@
 - Output: `workspace/output/instagram-452.1.0.53.64-piko-noreels.apk` — 161,420,052 bytes, SHA-256 `6ca1607e1248d1f90da8aa5c769f0ac68cb5a7526e718b548e5b611d715ecad4`
 - 65 patches applied / 0 failed; `Customize navigation bar` applied; package unchanged; versionCode set to 2147483647 (Play Store updates disabled); signed with private keystore; ZIP OK
 - Verified 2026-11-28
+
+## Side-by-side clone (2026-12-01)
+
+- Patch option: Piko `Clone` enabled with `packageName=com.instagram.android.piko`, `appName=Piko Instagram`
+- Output: `workspace/output/instagram-452.1.0.53.64-piko-noreels-clone.apk` — 161,964,827 bytes, SHA-256 `d32907a5e69131509b581e7ae091b3a7ce2bd27c5ede4710ed12a472d2b8c01a`
+- 66 patches applied / 0 failed; package `com.instagram.android.piko`, version 452.1.0.53.64; signed with private keystore; ZIP OK
+- Installs alongside the original Instagram; original package `com.instagram.android` remains untouched
+- Release: https://github.com/berliandro/apk-modding/releases/tag/instagram-noreels-clone-2026-12-01
