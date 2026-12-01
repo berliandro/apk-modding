@@ -93,6 +93,7 @@ Most reliable method (avoids CLI quoting issues with `-O`):
 3. Options: generated with `options-create -f com.twitter.android`, then set `Dynamic color` on and these off: `Hide immersive player`, `Remove view count`, `Hide post metrics`, `Remove search suggestions`, `Import/Export login token`. Final enabled count: 68 of 75.
 4. Build: `powershell -File scripts/build-app.ps1 -Bundle tools/piko-noreels-3.11.1.mpp -InputApk workspace/input/x-12.19.1-release.0-arm64.apkm -Out workspace/output/x-12.19.1-release.0-piko.apk -ResultFile workspace/temp/x-patch-result.json -Extra @('--options-file','workspace/temp/x-options.json')`
 5. Verification: result `success=true`, 68 applied / 0 failed, `Dynamic color` present, all five turned-off patches absent; output package `com.twitter.android`, version 12.19.1-release.0, versionCode 2147483647, cert matches private keystore, ZIP OK. Output SHA-256 `3c2d77f4…b052c56`.
+6. Published 2026-12-01: https://github.com/berliandro/apk-modding/releases/tag/x-patched-2026-12-01 (asset digest matched local SHA-256).
 
 ## Recipe template (fill in only after a verified run)
 
