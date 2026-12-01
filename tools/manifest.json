@@ -95,5 +95,30 @@
       "source": "https://github.com/madushas/morphe-patches-custom",
       "verified": "2026-12-01"
     }
+    ,{
+      "id": "morphe-patches-kveld9",
+      "file": "patches-kveld9-1.34.6.mpp",
+      "version": "1.34.6",
+      "installed": true,
+      "local_sha256_verified": "2026-12-02",
+      "sha256": "811ad16e8342a5f5ab8219995fa988d3e1df8362c26c1654b3c85bb666c0051",
+      "size_bytes": 1255185,
+      "url": "https://codeberg.org/kveld9/kveld-extra-morphe-patches/releases/download/v1.34.6/patches-1.34.6.mpp",
+      "source": "https://codeberg.org/kveld9/kveld-extra-morphe-patches (listed in https://morphe-patches.software/)",
+      "note": "Community TOFU bundle: upstream publishes no digest or signature; digest above was computed locally and must be re-checked on update.",
+      "verified": "2026-12-02"
+    }
+    ,{
+      "id": "morphe-desktop-2.5.0",
+      "file": "morphe-desktop-2.5.0-all.jar",
+      "version": "2.5.0",
+      "installed": true,
+      "local_sha256_verified": "2026-12-02",
+      "sha256": "d64bb96a1a1e831225783787e1fedf5df6e3a61a9022c86d1a542432c97046be",
+      "size_bytes": 46005405,
+      "url": "https://github.com/MorpheApp/morphe-desktop/releases/download/v2.5.0/morphe-desktop-2.5.0-all.jar",
+      "source": "https://api.github.com/repos/MorpheApp/morphe-desktop/releases/latest",
+      "verified": "2026-12-02"
+    }
   ]
 }

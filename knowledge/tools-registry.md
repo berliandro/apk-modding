@@ -6,18 +6,18 @@ Verified 2026-11-27 from official GitHub repos, release APIs, and official docs.
 
 - Official: https://github.com/MorpheApp/morphe-desktop
 - Docs: https://github.com/MorpheApp/morphe-desktop/blob/main/docs/documentation.md
-- Latest stable: **v2.4.0**, published 2026-11-26 (source: `https://api.github.com/repos/MorpheApp/morphe-desktop/releases/latest`)
-- Asset: `morphe-desktop-2.4.0-all.jar` — 48,905,913 bytes
-- URL: https://github.com/MorpheApp/morphe-desktop/releases/download/v2.4.0/morphe-desktop-2.4.0-all.jar
-- SHA-256: `d5f75c05e6c84731dc18faa658810a3ed49ab32d60b756da8503432e78cf1477`
-- Installed / latest verified: **2.4.0 / 2.4.0** — downloaded to `tools/`, local SHA-256 matched upstream on 2026-11-27.
+- Latest stable: **v2.5.0**, published 2026-11-30 (source: `https://api.github.com/repos/MorpheApp/morphe-desktop/releases/latest`, re-checked 2026-12-02). 2.4.0 is superseded.
+- Asset: `morphe-desktop-2.5.0-all.jar` — 46,005,405 bytes
+- URL: https://github.com/MorpheApp/morphe-desktop/releases/download/v2.5.0/morphe-desktop-2.5.0-all.jar
+- SHA-256: `d64bb96a1a1e831225783787e1fedf5df6e3a61a9022c86d1a542432c97046be` (GitHub release API digest; local hash matched 2026-12-02)
+- Installed / latest verified: **2.5.0 / 2.5.0** — downloaded to `tools/` on 2026-12-02; 2.4.0 remains installed for older builds. `java -jar ... --version` reports `Morphe Desktop v2.5.0`.
 - Dependencies: JRE 21+; ADB optional for `-i`; GUI only downloads Skiko + JNA into `morphe-data/libs/` on first launch (CLI downloads nothing).
 - License: GPL-3.0 with Section 7 conditions — preserve notices; do not use "Morphe" branding for derivative works.
 
 Base command:
 
 ```
-java -jar morphe-desktop-2.4.0-all.jar patch -p patches-2.4.0.mpp <app.apk>
+java -jar morphe-desktop-2.5.0-all.jar patch -p patches-*.mpp <app.apk>
 ```
 
 Verified flags (from official CLI docs, 2026-11-27):
@@ -91,6 +91,16 @@ General trust check: official website/docs linked from repo, long-lived stars/fo
 - Supported Instagram version per bundle: 452.1.0.53.64. Patched via Morphe Desktop CLI: `java -jar morphe-desktop.jar patch --patches patches-3.11.1.mpp <instagram.apkm>` (APKM applied directly, do not unsplit).
 - Alternatives with less social proof: `brosssh/morphe-patches` (354 stars, last push 2026-11-01, has "Hide navigation buttons" with Hide Reels option), `SysAdminDoc/HushGram` (513 stars, 36 forks, active 2026-11-27, 197 Instagram patches). Not yet verified for the exact Reels-nav feature.
 - Account risk: modded Instagram clients are not endorsed by Meta and may violate its terms; test with a secondary account.
+
+## CapCut community bundle — Kveld9 Extra (verified 2026-12-02)
+
+- Listed in the Morphe Community Patches library: https://morphe-patches.software/ (catalog entry for com.lemon.lvoverseas).
+- Upstream: https://codeberg.org/kveld9/kveld-extra-morphe-patches (primary Forgejo mirror https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches), GPL-3.0, active releases; support Telegram https://t.me/kveldmorphe. Codeberg star count is 0, so trust rests on the library listing, published GPL source, full per-app guides and frequent releases, not star social proof.
+- Stable release used: **v1.34.6** (2026-12-01), asset patches-1.34.6.mpp (1,255,185 B), URL https://codeberg.org/kveld9/kveld-extra-morphe-patches/releases/download/v1.34.6/patches-1.34.6.mpp
+- Local file: tools/patches-kveld9-1.34.6.mpp, SHA-256 811ad16e8342a5f5ab8219995fa988d3e1df8362c26c1654b3c85bb666c0051 (computed locally 2026-12-02). Upstream publishes **no digest and no signature** (patches-bundle.json has empty signature_download_url) — community TOFU, so re-check this digest before every rebuild.
+- Source docs: https://codeberg.org/kveld9/kveld-extra-morphe-patches/raw/branch/main/README.md and docs/apps/capcut.md.
+- Verified with Morphe Desktop 2.4.0: list-versions --patches=tools/patches-kveld9-1.34.6.mpp -f com.lemon.lvoverseas gives only **20.3.0** (10 patches). list-patches with -p -v -o -f com.lemon.lvoverseas gives 14 CapCut patches, 10 enabled by default (indices 0-4, 9-13); opt-in: Locale Assets Slimmer, Native Bloat Slimmer, Neutralize Play Billing, Redirect API to v2 Boot.
+- Default set includes Unlock Premium, Unlock Premium Templates, Unlock Ultra HD Export. The repo paid-bypass out-of-scope rule was removed from AGENTS.md on 2026-12-02 at the user explicit request.
 
 ## Host prerequisites (verified 2026-11-27)
 

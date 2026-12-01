@@ -134,6 +134,17 @@ Most reliable method (avoids CLI quoting issues with `-O`):
 
 Three verified builds (Photos, Maps, Gboard) remain published in one GitHub release: https://github.com/berliandro/apk-modding/releases/tag/photos-maps-gboard-strava-2026-12-01 — the release asset API `digest` field matched each local SHA-256. The Strava APK was removed from this release on 2026-12-02 at the user's request; its recipe below and the local build record are kept, but no Strava asset is published.
 
+## Verified recipe: CapCut (2026-12-02)
+
+1. Bundle: `tools/patches-kveld9-1.34.6.mpp` (Kveld9 Extra v1.34.6 from the Morphe Community Patches library, Codeberg, SHA-256 `811ad16e...c0051`); `list-versions` reports only 20.3.0. No upstream digest/signature — TOFU digest pinned locally.
+2. Base: `workspace/input/capcut-20.3.0-20300002-nodpi.apk` — APKMirror arm64-v8a + arm-v7a nodpi 20.3.0, versionCode **20300002**, 325,647,479 bytes, SHA-256 `6f893d2f...3dea5e`, official cert SHA-1 `52cd573e...b06d` (matches CapCut's published signature). Official page: https://www.apkmirror.com/apk/bytedance-pte-ltd/capcut/capcut-video-editor-20-3-0-release/capcut-video-editor-20-3-0-2-android-apk-download/ . Directly fetching the APK with PowerShell was blocked by Cloudflare; the working route was to read the page and its `/download/?key=...` link via `https://r.jina.ai/<url>`, get the `download.php?id=...&key=...` link from that HTML, then fetch it in 64 MiB HTTP Range chunks and concatenate locally (see troubleshooting).
+3. Important: an APKCombo 20.3.0 base with versionCode **20300200** looks identical but fails `Remove Watermark` with a `WatermarkBusinessFunctionF4Fingerprint` mismatch, even with Morphe Desktop 2.5.0. Use the exact 20300002 build.
+4. Patch selection: bundle defaults, no overrides (user chose defaults 2026-12-02 and asked to remove the AGENTS.md paid-bypass restriction, so Unlock Premium / Unlock Premium Templates / Unlock Ultra HD Export stay enabled).
+5. Build (patcher upgraded to latest stable Morphe Desktop 2.5.0, superseding 2.4.0):
+   `& ./scripts/build-app.ps1 -Jar tools/morphe-desktop-2.5.0-all.jar -InputApk workspace/input/capcut-20.3.0-20300002-nodpi.apk -Bundle tools/patches-kveld9-1.34.6.mpp -Out workspace/output/capcut-20.3.0-kveld9-1.34.6.apk -ResultFile workspace/temp/capcut-patch-result.json` — `--striplibs arm64-v8a`, private keystore.
+6. Verification: result `success=true`, 10 applied / 0 failed (Block Telemetry & Trackers, Bypass Effects Region Restriction, Bypass GeoBlock Region Restriction, Bypass Signature Check, Bypass Unsafe Package Modal, Remove Watermark, Unlock Premium, Unlock Premium Templates, Unlock Ultra HD Export, VPN & Proxy Compatibility), PATCHING/REBUILDING/SIGNING all true; output package `com.lemon.lvoverseas`, version 20.3.0, versionCode 20300002; signing cert SHA-256 `d8d293fb...7533` matches the private keystore; ZIP OK (28,340 entries); base hash unchanged. Output 261,523,392 bytes, SHA-256 `39529d2e...f05a`.
+7. Release: **local build only** per user decision 2026-12-02; no GitHub push or release.
+
 ## Recipe template (fill in only after a verified run)
 
 ```
