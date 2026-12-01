@@ -132,7 +132,7 @@ Most reliable method (avoids CLI quoting issues with `-O`):
 
 ## Published 2026-12-01
 
-All four verified builds were published in one GitHub release: https://github.com/berliandro/apk-modding/releases/tag/photos-maps-gboard-strava-2026-12-01 — the release asset API `digest` field matched each local SHA-256.
+Three verified builds (Photos, Maps, Gboard) remain published in one GitHub release: https://github.com/berliandro/apk-modding/releases/tag/photos-maps-gboard-strava-2026-12-01 — the release asset API `digest` field matched each local SHA-256. The Strava APK was removed from this release on 2026-12-02 at the user's request; its recipe below and the local build record are kept, but no Strava asset is published.
 
 ## Recipe template (fill in only after a verified run)
 
