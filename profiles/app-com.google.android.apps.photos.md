@@ -29,3 +29,4 @@ The microG patch rewrites the package to `org.ungoogled.android.apps.photos.micr
 - Package `org.ungoogled.android.apps.photos.microg`, version 8.1.0.1016919706, versionCode 52680888
 - Signing cert SHA-256 `d8d293fbda5557121208e05dd37e9d71f88424750d9baa9f12b9e2cf7b537533` (private keystore)
 - Verified 2026-12-01: result `success=true`, 3 applied / 0 failed, all three steps true, ZIP OK
+- Published: https://github.com/berliandro/apk-modding/releases/tag/photos-maps-gboard-strava-2026-12-01

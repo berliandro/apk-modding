@@ -26,3 +26,4 @@ All 32 bundle defaults, including `Change package name` (`org.ungoogled.android.
 - Package `org.ungoogled.android.apps.maps`, version 26.44.06.1006895251, versionCode 1068856906
 - Signing cert SHA-256 `d8d293fbda5557121208e05dd37e9d71f88424750d9baa9f12b9e2cf7b537533`
 - Verified 2026-12-01: result `success=true`, 32 applied / 0 failed, all three steps true, ZIP OK
+- Published: https://github.com/berliandro/apk-modding/releases/tag/photos-maps-gboard-strava-2026-12-01

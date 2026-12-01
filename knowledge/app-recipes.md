@@ -130,6 +130,10 @@ Most reliable method (avoids CLI quoting issues with `-O`):
 4. Verification: 6 applied / 0 failed — AMOLED dark theme, Extra settings resources, Extra settings screen, Remove telemetry, Remove upsells & promos, Clone app; `Unlock Premium` **not** in the applied list; output package `com.strava.morphe`, version 490.15, our cert, ZIP OK. Output 82,008,005 bytes, SHA-256 `a0d51dc4...a914049`.
 5. Out of scope: `Unlock Premium` is a paid-subscription bypass and stays off. `Custom app name` was not applied, so the clone label remains "Strava".
 
+## Published 2026-12-01
+
+All four verified builds were published in one GitHub release: https://github.com/berliandro/apk-modding/releases/tag/photos-maps-gboard-strava-2026-12-01 — the release asset API `digest` field matched each local SHA-256.
+
 ## Recipe template (fill in only after a verified run)
 
 ```

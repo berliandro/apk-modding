@@ -33,3 +33,4 @@ Only the universal `Clone app` patch changes the package. Without it, the build 
 - Package `com.strava.morphe`, version 490.15, versionCode 12400619
 - Signing cert SHA-256 `d8d293fbda5557121208e05dd37e9d71f88424750d9baa9f12b9e2cf7b537533`
 - Verified 2026-12-01: result `success=true`, 6 applied / 0 failed, `Unlock Premium` absent, all three steps true, ZIP OK
+- Published: https://github.com/berliandro/apk-modding/releases/tag/photos-maps-gboard-strava-2026-12-01

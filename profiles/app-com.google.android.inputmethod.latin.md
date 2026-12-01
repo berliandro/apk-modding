@@ -26,3 +26,4 @@ All 46 bundle defaults, including `Package Rename` → `dev.jason.com.google.and
 - Package `dev.jason.com.google.android.inputmethod.latin`, version 18.5.4.993608717-release-arm64-v8a, versionCode 176049702
 - Signing cert SHA-256 `d8d293fbda5557121208e05dd37e9d71f88424750d9baa9f12b9e2cf7b537533`
 - Verified 2026-12-01: result `success=true`, 46 applied / 0 failed, all three steps true, ZIP OK
+- Published: https://github.com/berliandro/apk-modding/releases/tag/photos-maps-gboard-strava-2026-12-01
