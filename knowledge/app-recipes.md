@@ -95,6 +95,41 @@ Most reliable method (avoids CLI quoting issues with `-O`):
 5. Verification: result `success=true`, 68 applied / 0 failed, `Dynamic color` present, all five turned-off patches absent; output package `com.twitter.android`, version 12.19.1-release.0, versionCode 2147483647, cert matches private keystore, ZIP OK. Output SHA-256 `3c2d77f4…b052c56`.
 6. Published 2026-12-01: https://github.com/berliandro/apk-modding/releases/tag/x-patched-2026-12-01 (asset digest matched local SHA-256).
 
+## Verified recipe: Google Photos (2026-12-01)
+
+1. Bundle: `tools/patches-bear-2.10.4.mpp` (bearinmindcat/morphe-patches v2.10.4, SHA-256 `844a86ee...d92111`); supported version 8.1.0.1016919706 only.
+2. Base: `workspace/input/photos-8.1.0.1016919706-arm64.apk` — APKMirror plain arm64-v8a 480dpi APK (page `...-8-1-0-1016919706-3-android-apk-download`), SHA-256 `00eacaea...d8957e`, versionCode 52680888.
+3. Patches: enabled `Add microG-RE support` + defaults; disabled `Hide AI` (user request). Build:
+   `& ./scripts/build-app.ps1 -InputApk workspace/input/photos-8.1.0.1016919706-arm64.apk -Bundle tools/patches-bear-2.10.4.mpp -Out workspace/output/photos-8.1.0.1016919706-bear-2.10.4.apk -ResultFile workspace/temp/photos-patch-result.json -Extra @('-d','Hide AI','-e','Add microG-RE support')`
+4. Verification: 3 applied / 0 failed; output package `org.ungoogled.android.apps.photos.microg` (distinct from stock), version 8.1.0.1016919706, our signing cert, ZIP OK. Output 131,568,937 bytes, SHA-256 `64e26bb5...1e39a0`.
+5. Side-by-side: the microG patch renames the package, so no uninstall/update of stock Photos. Sign-in needs MicroG-RE installed (approval gate).
+
+## Verified recipe: Google Maps (2026-12-01)
+
+1. Bundle: `tools/patches-bear-2.10.4.mpp`; supported version 26.44.06.1006895251.
+2. Base: `workspace/input/maps-26.44.06.1006895251-arm64.apk` — APKMirror plain arm64-v8a 640dpi APK, SHA-256 `8f3b829b...08acf7f`, versionCode 1068856906.
+3. Patches: all 32 defaults, including `Change package name` → `org.ungoogled.android.apps.maps`. Build:
+   `& ./scripts/build-app.ps1 -InputApk workspace/input/maps-26.44.06.1006895251-arm64.apk -Bundle tools/patches-bear-2.10.4.mpp -Out workspace/output/maps-26.44.06.1006895251-bear-2.10.4.apk -ResultFile workspace/temp/maps-patch-result.json`
+4. Verification: 32 applied / 0 failed; output package `org.ungoogled.android.apps.maps`, version 26.44.06.1006895251, our cert, ZIP OK. Output 140,894,564 bytes, SHA-256 `a2fb29fa...8eed57b`.
+
+## Verified recipe: Gboard (2026-12-01)
+
+1. Bundle: `tools/patches-jason-gboard-4.5.0.mpp` (jasonwu1994/Gboard-patches v4.5.0, SHA-256 `b47b8dc5...698be6`); supported version 18.5.4.993608717-release-arm64-v8a.
+2. Base: `workspace/input/gboard-18.5.4.993608717-arm64.apk` — APKMirror arm64-v8a 480dpi plain APK, SHA-256 `0bbc448e...574c2402`, versionCode 176049702.
+3. Patches: all 46 defaults, including `Package Rename` → `dev.jason.com.google.android.inputmethod.latin`. Build:
+   `& ./scripts/build-app.ps1 -InputApk workspace/input/gboard-18.5.4.993608717-arm64.apk -Bundle tools/patches-jason-gboard-4.5.0.mpp -Out workspace/output/gboard-18.5.4.993608717-jason-4.5.0.apk -ResultFile workspace/temp/gboard-patch-result.json`
+4. Verification: 46 applied / 0 failed; output package `dev.jason.com.google.android.inputmethod.latin`, version 18.5.4.993608717-release-arm64-v8a, our cert, ZIP OK. Output 90,390,756 bytes, SHA-256 `862cf957...bc51f14`.
+
+## Verified recipe: Strava (2026-12-01)
+
+1. Bundles: `tools/patches-madushas-0.7.4.mpp` (madushas/morphe-patches-custom v0.7.4, SHA-256 `918efecb...2effb98`, supported 486.9 / 486.11 / 490.15) + `tools/patches-2.4.0.mpp` for the universal `Clone app` patch.
+2. Base: `workspace/input/strava-490.15-arm64.xapk` — APKCombo XAPK, 151,778,093 bytes, SHA-256 `d832ff6b...c57a25`, base versionCode 12400619 (matches bundle).
+3. Patch flags are scoped to the preceding `-p`: `-d 'Unlock Premium'` must sit after the madushas bundle, `-e 'Clone app' -O packageName=com.strava.morphe` after the official bundle. Use the spec file path:
+   `workspace/temp/strava-bundle-spec.json` → `[{"path":"...madushas-0.7.4.mpp","disable":["Unlock Premium"]},{"path":"tools/patches-2.4.0.mpp","enable":["Clone app"],"options":{"packageName":"com.strava.morphe"}}]`
+   Build: `& ./scripts/build-app.ps1 -InputApk workspace/input/strava-490.15-arm64.xapk -BundleSpec workspace/temp/strava-bundle-spec.json -Out workspace/output/strava-490.15-madushas-0.7.4.apk -ResultFile workspace/temp/strava-patch-result.json`
+4. Verification: 6 applied / 0 failed — AMOLED dark theme, Extra settings resources, Extra settings screen, Remove telemetry, Remove upsells & promos, Clone app; `Unlock Premium` **not** in the applied list; output package `com.strava.morphe`, version 490.15, our cert, ZIP OK. Output 82,008,005 bytes, SHA-256 `a0d51dc4...a914049`.
+5. Out of scope: `Unlock Premium` is a paid-subscription bypass and stays off. `Custom app name` was not applied, so the clone label remains "Strava".
+
 ## Recipe template (fill in only after a verified run)
 
 ```

@@ -96,3 +96,21 @@ General trust check: official website/docs linked from repo, long-lived stars/fo
 
 - Present: git 2.55.0, OpenJDK 21 (`java`/`javac`/`keytool`), Python 3.14.5 — satisfies JRE 21+.
 - Not on PATH: `adb`, `apksigner`, `zipalign`; no Morphe binaries. Do not assume them; install/update only with approval.
+
+## Community bundles verified for side-by-side builds (2026-12-01)
+
+All three were downloaded from their GitHub release assets, SHA-256 checked locally, and loaded with Morphe Desktop 2.4.0. Community bundles are TOFU: pin the digest and re-check it on every update.
+
+| Bundle | Upstream | Version / file | SHA-256 | Supported app versions |
+|---|---|---|---|---|
+| bearinmindcat | https://github.com/bearinmindcat/morphe-patches (424 stars, GPL-3.0, active) | v2.10.4 `patches-2.10.4.mpp` (11,473,026 B) | `844a86ee857d2b4c4234a4a0b444468549f81c6e3114545be23de68bffd92111` | Photos 8.1.0.1016919706 (4 patches); Maps 26.44.06.1006895251 (34 patches) |
+| jasonwu1994 Gboard | https://github.com/jasonwu1994/Gboard-patches (1,232 stars, GPL-3.0, active) | v4.5.0 `patches-4.5.0.mpp` (8,877,469 B) | `b47b8dc55fca7ac5872c5f070c3042e102011178a2596508c8c132f431698be6` | Gboard 18.5.4.993608717-release-arm64-v8a (46 patches, includes `Package Rename`) |
+| madushas | https://github.com/madushas/morphe-patches-custom | v0.7.4 `patches-0.7.4.mpp` (1,529,796 B) | `918efecbb8324392495aea1a33f46a93751adbd3e39a849cc71db08302effb98` | Strava 486.9 / 486.11 / 490.15 (6 patches; `Unlock Premium` must stay off) |
+
+Notes:
+
+- Photos/Maps have no package-rename patch; Photos uses `Add microG-RE support` (package `org.ungoogled.android.apps.photos.microg`) and Maps enables `Change package name` by default (`org.ungoogled.android.apps.maps`).
+- Gboard `Package Rename` defaults to `dev.jason.com.google.android.inputmethod.latin`.
+- madushas has no clone patch; combine it with official `Clone app`. Morphe scopes `-e/-d/-O` to the preceding `-p`, so use `scripts/build-app.ps1 -BundleSpec` or interleave flags manually.
+- Rejected for Strava: `rushiranpise/morphe-patches` (its only Strava patch is `Unlock Premium`, a paid bypass).
+

@@ -58,6 +58,42 @@
       "sha256": "1ccce2464671cf84f0c3e472dcdfd7802d50584461aff39d91777c60c6a8a969",
       "source": "Locally built from https://github.com/crimera/piko v3.11.1 with Tab.REELS removed from NavigationBarPatch.DEFAULT_VISIBLE; upstream bundle sha256 dde8e119e2ab0d13f8245a63385581fc1a5eb8016d66f63c31ddd75f2729953b",
       "verified": "2026-11-28"
+    },
+    {
+      "id": "morphe-patches-bear",
+      "file": "patches-bear-2.10.4.mpp",
+      "version": "2.10.4",
+      "installed": true,
+      "local_sha256_verified": "2026-12-01",
+      "sha256": "844a86ee857d2b4c4234a4a0b444468549f81c6e3114545be23de68bffd92111",
+      "size_bytes": 11473026,
+      "url": "https://github.com/bearinmindcat/morphe-patches/releases/download/v2.10.4/patches-2.10.4.mpp",
+      "source": "https://github.com/bearinmindcat/morphe-patches",
+      "verified": "2026-12-01"
+    },
+    {
+      "id": "morphe-patches-jason-gboard",
+      "file": "patches-jason-gboard-4.5.0.mpp",
+      "version": "4.5.0",
+      "installed": true,
+      "local_sha256_verified": "2026-12-01",
+      "sha256": "b47b8dc55fca7ac5872c5f070c3042e102011178a2596508c8c132f431698be6",
+      "size_bytes": 8877469,
+      "url": "https://github.com/jasonwu1994/Gboard-patches/releases/download/v4.5.0/patches-4.5.0.mpp",
+      "source": "https://github.com/jasonwu1994/Gboard-patches",
+      "verified": "2026-12-01"
+    },
+    {
+      "id": "morphe-patches-madushas",
+      "file": "patches-madushas-0.7.4.mpp",
+      "version": "0.7.4",
+      "installed": true,
+      "local_sha256_verified": "2026-12-01",
+      "sha256": "918efecbb8324392495aea1a33f46a93751adbd3e39a849cc71db08302effb98",
+      "size_bytes": 1529796,
+      "url": "https://github.com/madushas/morphe-patches-custom/releases/download/v0.7.4/patches-0.7.4.mpp",
+      "source": "https://github.com/madushas/morphe-patches-custom",
+      "verified": "2026-12-01"
     }
   ]
 }
