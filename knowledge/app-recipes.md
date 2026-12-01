@@ -86,6 +86,14 @@ Most reliable method (avoids CLI quoting issues with `-O`):
 7. Published 2026-11-28: https://github.com/berliandro/apk-modding/releases/tag/instagram-noreels-2026-11-28 (release asset digest matched local SHA-256).
 8. Side-by-side rebuild 2026-12-01: enabled Piko `Clone` with `packageName=com.instagram.android.piko`, `appName=Piko Instagram`, using the same custom bundle. 66 applied / 0 failed; output package `com.instagram.android.piko`, 161,964,827 bytes, SHA-256 `d32907a5…2b8c01a`; installs alongside the original with no uninstall/update. Published: https://github.com/berliandro/apk-modding/releases/tag/instagram-noreels-clone-2026-12-01
 
+## Verified recipe: X / Twitter (2026-12-01)
+
+1. Bundle: `tools/piko-noreels-3.11.1.mpp` (Piko 3.11.1); supported X version 12.19.1-release.0 (versionCode 312191000).
+2. Base: `workspace/input/x-12.19.1-release.0-arm64.apkm` — APKMirror bundle, SHA-256 `e288abb4…4dbd2c`, base manifest package `com.twitter.android`, versionCode 312191000.
+3. Options: generated with `options-create -f com.twitter.android`, then set `Dynamic color` on and these off: `Hide immersive player`, `Remove view count`, `Hide post metrics`, `Remove search suggestions`, `Import/Export login token`. Final enabled count: 68 of 75.
+4. Build: `powershell -File scripts/build-app.ps1 -Bundle tools/piko-noreels-3.11.1.mpp -InputApk workspace/input/x-12.19.1-release.0-arm64.apkm -Out workspace/output/x-12.19.1-release.0-piko.apk -ResultFile workspace/temp/x-patch-result.json -Extra @('--options-file','workspace/temp/x-options.json')`
+5. Verification: result `success=true`, 68 applied / 0 failed, `Dynamic color` present, all five turned-off patches absent; output package `com.twitter.android`, version 12.19.1-release.0, versionCode 2147483647, cert matches private keystore, ZIP OK. Output SHA-256 `3c2d77f4…b052c56`.
+
 ## Recipe template (fill in only after a verified run)
 
 ```
