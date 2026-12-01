@@ -58,6 +58,12 @@ $arguments += @(
 $arguments += $Extra
 $arguments += $InputApk
 
+# Morphe can write non-fatal smali diagnostics to stderr. With ErrorActionPreference=Stop,
+# Windows PowerShell turns native stderr into a terminating error even when Java exits 0.
+$previousErrorActionPreference = $ErrorActionPreference
+$ErrorActionPreference = 'Continue'
 & java -jar $Jar @arguments
-if ($LASTEXITCODE -ne 0) { throw "Patching failed (exit $LASTEXITCODE)" }
+$patchExitCode = $LASTEXITCODE
+$ErrorActionPreference = $previousErrorActionPreference
+if ($patchExitCode -ne 0) { throw "Patching failed (exit $patchExitCode)" }
 Get-Item $Out | Select-Object FullName, Length

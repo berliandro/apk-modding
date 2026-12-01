@@ -102,6 +102,16 @@ General trust check: official website/docs linked from repo, long-lived stars/fo
 - Verified with Morphe Desktop 2.4.0: list-versions --patches=tools/patches-kveld9-1.34.6.mpp -f com.lemon.lvoverseas gives only **20.3.0** (10 patches). list-patches with -p -v -o -f com.lemon.lvoverseas gives 14 CapCut patches, 10 enabled by default (indices 0-4, 9-13); opt-in: Locale Assets Slimmer, Native Bloat Slimmer, Neutralize Play Billing, Redirect API to v2 Boot.
 - Default set includes Unlock Premium, Unlock Premium Templates, Unlock Ultra HD Export. The repo paid-bypass out-of-scope rule was removed from AGENTS.md on 2026-12-02 at the user explicit request.
 
+## CapCut community bundle — Chiggi (verified 2026-12-02)
+
+- Upstream: https://github.com/durgesh0505/chiggi_morphe_patches — 61 stars, 3 forks, GPL-3.0, last push 2026-11-09, 27 open issues. Listed in the Morphe Community Patches library for `com.lemon.lvoverseas`.
+- Stable release used: **v1.27.8** (2026-11-09), asset `patches-1.27.8.mpp` (5,780,947 B), URL https://github.com/durgesh0505/chiggi_morphe_patches/releases/download/v1.27.8/patches-1.27.8.mpp
+- SHA-256 `1760870ff05bc2ef7a963c4ecab849a3c9fb192b2c570e7c0da6e0e25f6b0a2e` — published in the GitHub release API and matched locally 2026-12-02.
+- `list-versions --patches=tools/patches-chiggi-1.27.8.mpp -f com.lemon.lvoverseas` → only **20.0.0**, 18 default patches. `list-patches` shows 22 CapCut patches total; opt-in: `Change Package Name`, `Do Not Persist Cracking Verdict`, `Locale Assets Slimmer`, `Redirect API to v2 Boot`.
+- Source `Constants.kt` pins **versionCode 20001600** (arm64-v8a, 35 dex, no PairIP). Use the APKMirror `capcut-video-editor-20-0-0-4-android-apk-download` nodpi variant, not 20000002.
+- Known build caveat (2026-12-02): `Remove Ads` emits two non-fatal smali diagnostics — `[11,0] Invalid register: v25/v20` — while injecting `RewardShowResult` callbacks. The patch still reports applied and the ad-config/splash gates are applied, but two reward-ad callback hooks may be missing. See troubleshooting.
+- README on GitHub still omits CapCut from its supported-apps table even though the bundle ships CapCut patches; treat the bundle, not the README, as the feature source.
+
 ## Host prerequisites (verified 2026-11-27)
 
 - Present: git 2.55.0, OpenJDK 21 (`java`/`javac`/`keytool`), Python 3.14.5 — satisfies JRE 21+.
